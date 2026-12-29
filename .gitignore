@@ -25,3 +25,10 @@ dist-ssr
 
 # Android signing keystore
 .keystore/
+
+# Committed build/test artifacts (do not re-add)
+LOGS/
+.playwright-mcp/
+playwright/.cache/
+playwright-report/
+test-results/

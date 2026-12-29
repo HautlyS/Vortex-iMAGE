@@ -27,13 +27,17 @@ Photo storage app using GitHub as backend. Part of Vortex Interface.
 
 ### GitHub OAuth
 
+A built-in client ID is used by default, so this step is optional.
+To use your own OAuth App:
+
 1. Go to https://github.com/settings/developers
 2. Create new OAuth App
 3. Enable "Device Flow"
-4. Copy Client ID to `src-tauri/src/github.rs`:
+4. Run with your Client ID in the environment (read in
+   `src-tauri/src/lib.rs`; there is no `CLIENT_ID` constant to edit):
 
-```rust
-const CLIENT_ID: &str = "your_client_id";
+```bash
+GITHUB_CLIENT_ID=your_client_id pnpm tauri dev
 ```
 
 ### Install & Run

@@ -20,7 +20,7 @@ export function toggleFavoriteItem(
   item: { type: 'photo' | 'album'; id: string; path: string },
   currentFavorites: FavoriteItem[]
 ): FavoriteItem[] {
-  const idx = currentFavorites.findIndex(f => f.id === item.id)
+  const idx = currentFavorites.findIndex(f => f.id === item.id && f.type === item.type)
   if (idx !== -1) return currentFavorites.filter((_, i) => i !== idx)
   return [...currentFavorites, { ...item, addedAt: Date.now() }]
 }
@@ -49,7 +49,15 @@ export function useFavorites() {
       const { load } = await import('@tauri-apps/plugin-store')
       const store = await load('settings.json')
       const saved = await store.get<FavoriteItem[]>('favorites')
-      if (Array.isArray(saved)) favorites.value = saved
+      if (Array.isArray(saved)) {
+        const seen = new Set<string>()
+        favorites.value = saved.filter(f => {
+          const key = `${f.type}:${f.id}`
+          if (seen.has(key)) return false
+          seen.add(key)
+          return true
+        })
+      }
     } catch {}
     initialized = true
   }
